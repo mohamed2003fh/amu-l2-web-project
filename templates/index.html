@@ -1,0 +1,32 @@
+{% include 'header.html' %}
+<main>
+  <h1>Welcome to AIFinder</h1>
+  <p>Find the perfect AI tool for your needs.</p>
+
+  <!-- Search Bar -->
+  <form action="{{ url_for('search_tools') }}" method="get">
+    <input type="text" name="query" placeholder="Search AI tools...">
+    <button type="submit">Search</button>
+  </form>
+
+  <!-- Trending AI Tools -->
+  <section>
+    <h2>Trending AI Tools</h2>
+    <ul>
+      {% for tool in trending %}
+      <li><a href="{{ url_for('tool_detail', tool_id=tool.id) }}">{{ tool.name }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <!-- Top-Rated AI Tools -->
+  <section>
+    <h2>Top-Rated AI Tools</h2>
+    <ul>
+      {% for tool in top_rated %}
+      <li><a href="{{ url_for('tool_detail', tool_id=tool.id) }}">{{ tool.name }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+</main>
+{% include 'footer.html' %}

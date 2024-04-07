@@ -1,0 +1,13 @@
+{% include 'header.html' %}
+<main>
+    <h1>Your Favorites</h1>
+    <ul>
+        {% for tool in favorites %}
+        <li>
+            <a href="{{ url_for('tool_detail', tool_id=tool.id) }}">{{ tool.name }}</a>
+            - <button onclick="location.href='{{ url_for('remove_from_favorites', tool_id=tool.id) }}'">Remove</button>
+        </li>
+        {% endfor %}
+    </ul>
+</main>
+{% include 'footer.html' %}

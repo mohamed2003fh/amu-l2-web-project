@@ -1,0 +1,15 @@
+{% include 'header.html' %}
+<main>
+  <h1>{{ tool.name }}</h1>
+  <img src="{{ tool.image_url }}" alt="{{ tool.name }}" style="max-width: 100%;">
+  <p>{{ tool.description }}</p>
+
+  <h2>Reviews</h2>
+  {% for review in reviews %}
+  <div class="review">
+    <strong>{{ review.user.username }}</strong>: Rated {{ review.rating }}
+    <p>{{ review.comment }}</p>
+  </div>
+  {% endfor %}
+</main>
+{% include 'footer.html' %}

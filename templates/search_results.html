@@ -1,0 +1,14 @@
+{% include 'header.html' %}
+<main>
+    <h1>Search Results for "{{ query }}"</h1>
+    {% if search_results %}
+    <ul>
+        {% for tool in search_results %}
+        <li><a href="{{ url_for('tool_detail', tool_id=tool.id) }}">{{ tool.name }}</a></li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>No results found.</p>
+    {% endif %}
+</main>
+{% include 'footer.html' %}
