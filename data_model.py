@@ -11,30 +11,12 @@ engine = create_engine(DATABASE_URL, echo=True)
 Session = sessionmaker(bind=engine)
 Base.metadata.create_all(engine)
 
-# A. Managing AI Tools
+# A.------------ Managing AI Tools---------------------
 def get_all_tools():
     session = Session()
     tools = session.query(AI_Tool).all()
     session.close()
     return tools
-
-def get_top_rated_tools():
-    session = Session()
-    # Assuming AI_Tool model has a 'rating' attribute and 'id' as primary key
-    top_rated = session.query(AI_Tool).order_by(AI_Tool.rating.desc()).limit(15).all()
-    session.close()
-    return top_rated
-
-def get_trending_tools():
-    session = Session()
-    trending = session.query(AI_Tool) \
-        .join(Review, AI_Tool.id == Review.ai_tool_id) \
-        .group_by(AI_Tool.id) \
-        .order_by(func.count(Review.id).desc()) \
-        .limit(15) \
-        .all()
-    session.close()
-    return trending
 
 def get_tool_by_id(tool_id):
     session = Session()
@@ -57,7 +39,7 @@ def search_tools(search_term):
     session.close()
     return tools
 
-# B. Managing Categories
+# B. ------------------Managing Categories----------------------
 def get_all_categories():
     session = Session()
     categories = session.query(Category).all()
@@ -70,15 +52,13 @@ def get_tool_count_by_category_id(category_id):
     session.close()
     return count
 
-
-
 def get_category_by_id(category_id):
     session = Session()
     category = session.query(Category).get(category_id)
     session.close()
     return category
 
-# C. Managing Reviews
+# C. ------------------Managing Reviews-------------------
 def get_reviews_for_tool(tool_id):
     session = Session()
     reviews = session.query(Review).filter(Review.ai_tool_id == tool_id).all()
@@ -91,7 +71,7 @@ def add_review(tool_id, user_id, rating, comment):
         # Add the new review
         new_review = Review(ai_tool_id=tool_id, user_id=user_id, rating=rating, comment=comment)
         session.add(new_review)
-        session.flush()  # Flush to assign an ID to new_review if needed
+        session.flush()
 
         # Recalculate the average rating
         average_rating = session.query(func.avg(Review.rating).label('average_rating')).filter(Review.ai_tool_id == tool_id).scalar()
@@ -108,7 +88,6 @@ def add_review(tool_id, user_id, rating, comment):
     finally:
         session.close()
 
-
 def get_reviews_for_tool(tool_id):
     session = Session()
     try:
@@ -121,7 +100,7 @@ def get_reviews_for_tool(tool_id):
     finally:
         session.close()
 
-# D. Managing Users and Favorites
+# D. -------------Managing Users and Favorites-----------------------------
 def add_user(username, email, password):
     session = Session()
     password_hash = generate_password_hash(password)
@@ -131,8 +110,6 @@ def add_user(username, email, password):
     user_id = new_user.id
     session.close()
     return user_id
-
-
 
 def get_user_by_email(email):
     session = Session()
@@ -169,8 +146,6 @@ def add_to_favorites(user_id, tool_id):
         session.close()
         return jsonify({'success': False, 'message': 'Error adding to favorites'})
 
-
-
 def remove_from_favorites(user_id, tool_id):
     session = Session()
     favorite = session.query(Favorite).filter(
@@ -182,22 +157,6 @@ def remove_from_favorites(user_id, tool_id):
         session.commit()
     session.close()
     return favorite is not None
-
-def get_tools_with_favorites(user_id=None):
-    session = Session()
-    tools = session.query(AI_Tool).all()
-    favorite_tool_ids = set()
-    if user_id:
-        favorites = session.query(Favorite.ai_tool_id).filter_by(user_id=user_id).all()
-        favorite_tool_ids = {fav.ai_tool_id for fav in favorites}
-
-    # Add an attribute 'is_favorite' to each tool
-    for tool in tools:
-        tool.is_favorite = tool.id in favorite_tool_ids
-
-    session.close()
-    return tools
-
 
 def get_favorites(user_id):
     session = Session()

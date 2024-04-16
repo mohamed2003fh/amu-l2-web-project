@@ -1,18 +1,17 @@
 .category-title {
-    font-size: 2.7em; /* Make it larger to stand out */
-    color: #333; /* Dark color for contrast */
-    margin-bottom: 0.5em; /* Space below the title */
-    text-shadow: 1px 1px 2px rgba(0,0,0,0.1); /* Subtle shadow for depth */
+    font-size: 2.7em;
+    color: transparent;
+    margin-bottom: 0.5em;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
     padding-top: 70px;
     background-image: linear-gradient(149deg, #f2295b 24%, #5556FB 100%);
     -webkit-background-clip: text;
-    color: transparent;
     -webkit-text-fill-color: transparent;
     font-weight: 500;
 }
 
 .category-subtitle {
     font-size: 1.2em;
-    color: #555; /* Softer color */
-    margin-bottom: 2em; /* Space before listing tools */
+    color: #555;
+    margin-bottom: 2em;
 }

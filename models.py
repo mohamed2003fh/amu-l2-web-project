@@ -26,7 +26,7 @@ class AI_Tool(Base):
     category_id = Column(Integer, ForeignKey('categories.id'))
     image_url = Column(String(255))
     website = Column(String(255))
-    average_rating = Column(Float)  # New field to store the average rating
+    average_rating = Column(Float)
 
 # Relationships
     reviews = relationship('Review', back_populates='ai_tool')

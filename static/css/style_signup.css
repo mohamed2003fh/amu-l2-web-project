@@ -4,10 +4,9 @@ body, html {
     margin: 0;
     font-family: Arial, sans-serif;
     background: linear-gradient(to right, rgba(255, 0, 153, 0.75), rgb(0, 0, 0) 10%, rgb(0, 0, 0) 90%, rgba(0, 0, 255, 0.75));
-    color: #ffffff; /* Text color for better visibility against the gradient background */
+    color: #ffffff;
 }
 
-/* Centering the form on the page */
 .auth-container {
     display: flex;
     flex-direction: column;
@@ -28,14 +27,14 @@ label {
 input[type="email"], input[type="password"], input[type="text"] {
     width: 300px;
     padding: 10px;
-    border: 1px solid #aaa; /* Lighter border for inputs */
-    background-color: rgba(255,255,255,0.1); /* Slightly transparent white for input background */
-    color: #fff; /* White text for inputs */
+    border: 1px solid #aaa;
+    background-color: rgba(255,255,255,0.1);
+    color: #fff;
     border-radius: 5px;
 }
 
 button {
-    background-color: #5e5ce6; /* Button color that fits the theme */
+    background-color: #5e5ce6;
     color: white;
     padding: 15px 20px;
     border: none;
@@ -46,7 +45,7 @@ button {
 }
 
 button:hover {
-    background-color: #4343f5; /* Slightly brighter color on hover */
+    background-color: #4343f5;
 }
 
 /* Website Name or Logo */
@@ -57,13 +56,13 @@ button:hover {
     font-size: 3em;
     background-image: linear-gradient(149deg, #f2295b 24%, #5556FB 100%);
     -webkit-background-clip: text;
-    color: transparent; /* For browsers that do not support text-fill-color */
+    color: transparent;
 }
 
 /* Flash Message Styles */
 .flash-message {
     color: #ffffff;
-    background-color: rgba(220, 53, 69, 0.75); /* Semi-transparent background for visibility */
+    background-color: rgba(220, 53, 69, 0.75);
     border-radius: 5px;
     width: 300px;
     text-align: center;

@@ -1,11 +1,10 @@
 from flask import Flask, session, Response, request, redirect, url_for, render_template, flash, jsonify
 from werkzeug.security import check_password_hash
 import re
-
-
-
 import data_model as model
 from functools import wraps
+from models import AI_Tool, session as db_session, Favorite
+
 
 app = Flask(__name__)
 app.secret_key = b'change-me-in-production'
@@ -37,7 +36,6 @@ def login():
             return redirect(url_for('login'))
     return render_template('login.html')
 
-
 @app.route('/signup', methods=['GET', 'POST'])
 def signup():
     if request.method == 'POST':
@@ -62,14 +60,10 @@ def signup():
 
     return render_template('signup.html')
 
-
 @app.route('/logout')
 def logout():
     session.clear()
     return redirect(url_for('index'))
-
-from models import AI_Tool, session as db_session, Favorite
-
 
 # ---------------------------Main Routes------------------------------
 @app.route('/')
@@ -82,7 +76,7 @@ def index():
     total_count = db_session.query(AI_Tool).count()
 
     # Calculate total pages needed
-    total_pages = (total_count + items_per_page - 1) // items_per_page  # Ceiling division
+    total_pages = (total_count + items_per_page - 1) // items_per_page
 
     # Pagination for trending tools
     trending_offset = (page - 1) * items_per_page
@@ -157,7 +151,7 @@ def add_to_favorites(tool_id):
 @app.route('/remove_from_favorites/<int:tool_id>', methods=['POST'])
 def remove_from_favorites(tool_id):
     if 'user_id' not in session:
-        return jsonify({'logged_in': False}), 401  # Unauthorized access
+        return jsonify({'logged_in': False}), 401
     user_id = session['user_id']
     result = model.remove_from_favorites(user_id, tool_id)
     if result:
@@ -166,8 +160,6 @@ def remove_from_favorites(tool_id):
     else:
         flash('There was an issue removing the tool from your favorites.')
         return jsonify({'success': False, 'logged_in': True})
-
-
 
 # ------------------------Search tools-----------------------------
 @app.route('/search_tools')
@@ -201,7 +193,6 @@ def add_review(tool_id):
 
     review_id = model.add_review(tool_id, user_id, rating, comment)
 
-
     if review_id:
         flash('Your review has been added successfully!')
         return redirect(url_for('tool_detail', tool_id=tool_id))
@@ -210,7 +201,7 @@ def add_review(tool_id):
         return redirect(url_for('tool_detail', tool_id=tool_id))
 
 
-
+#---------filters used to manipulate the display of data ------------
 @app.template_filter()
 def truncate(value, max_length=100):
     """Remove HTML tags from the input and truncate the result."""
@@ -227,7 +218,6 @@ def clean_html(value):
 # Register the filter
 app.add_template_filter(clean_html)
 app.add_template_filter(truncate)
-
 
 if __name__ == '__main__':
     app.run(debug=True)

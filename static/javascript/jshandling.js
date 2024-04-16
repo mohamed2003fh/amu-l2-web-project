@@ -18,11 +18,10 @@ document.addEventListener('DOMContentLoaded', () => {
             fetch(actionUrl, {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
-                // body: JSON.stringify({ tool_id: toolId }),  // This line might be unnecessary since you're not sending JSON data
                 credentials: 'same-origin'  // Needed for including cookies with the request
             })
                 .then(response => {
-                    if (response.status === 401) {  // 401 Unauthorized response means user is not logged in
+                    if (response.status === 401) {
                         window.location.href = '/login';  // Redirect to login page
                         return null;  // Prevent further processing of the response
                     }

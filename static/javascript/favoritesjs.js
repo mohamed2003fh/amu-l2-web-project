@@ -13,14 +13,11 @@ document.addEventListener('DOMContentLoaded', function() {
             }).then(response => response.json())
                 .then(data => {
                     if (data.success) {
-                        // Refresh page to reflect changes or directly update the UI
                         window.location.reload();
                     } else {
                         if (!data.logged_in) {
-                            // Not logged in, redirect or handle login
                             window.location.href = '/login';
                         } else {
-                            // Display error message from the server
                             alert(data.message);
                         }
                     }

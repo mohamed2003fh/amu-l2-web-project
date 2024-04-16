@@ -1,4 +1,3 @@
-/* Base layout styles */
 body, html {
     margin: 0;
     padding: 0;
@@ -24,7 +23,7 @@ body, html {
     max-width: 66.66667%;
     padding-right: 15px;
     padding-left: 15px;
-    margin: 0 auto; /* Centering the column */
+    margin: 0 auto;
 }
 
 /* Header */
@@ -104,19 +103,17 @@ strong{
     font-size: 1rem;
     line-height: 1.5;
     color: #495057;
-    background-color: #fff; /* Ensures the background is white */
+    background-color: #fff;
     border: 1px solid #ced4da;
     border-radius: 0.25rem;
     transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
 }
 
-/* Specifically for the text area when it is not focused */
 textarea.form-control {
-    background-color: #fff; /* White background */
-    color: #495057; /* Text color */
+    background-color: #fff;
+    color: #495057;
 }
 
-/* Style for when the text area is focused to indicate it's active */
 textarea.form-control:focus {
     background-color: #fff;
     border-color: #80bdff;
@@ -151,13 +148,13 @@ textarea.form-control:focus {
 /* Star Rating Styles */
 .star-rating {
     display: inline-block;
-    color: #c5c5c5; /* Default color for all stars (empty stars) */
+    color: #c5c5c5;
     font-size: 1.25rem;
     line-height: 1.2;
 }
 
 .star-rating .filled {
-    color: #ffc107; /* Gold color for filled stars */
+    color: #ffc107;
 }
 
 .rating-stars .star {
@@ -169,11 +166,11 @@ textarea.form-control:focus {
 
 .rating-stars .star:hover,
 .rating-stars .star:hover ~ .star {
-    color: #ffdd00; /* Golden color on hover */
+    color: #ffdd00;
 }
 
 .rating-stars .star.rated {
-    color: #ffdd00; /* Golden color for rated stars */
+    color: #ffdd00;
 }
 
 @media (max-width: 768px) {

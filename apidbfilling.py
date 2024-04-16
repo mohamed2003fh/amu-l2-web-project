@@ -1,7 +1,7 @@
 import requests
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy import create_engine
-from models import AI_Tool, Base, Category  # Ensure this path corresponds to your models module
+from models import AI_Tool, Base, Category
 
 # Database setup
 DATABASE_URL = 'sqlite:///aifinder.db'
@@ -71,5 +71,5 @@ def fetch_tools():
             break
 
 if __name__ == "__main__":
-    fetch_and_store_categories()  # Ensure categories are fetched first
+    fetch_and_store_categories()
     fetch_tools()
