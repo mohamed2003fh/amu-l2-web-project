@@ -1,0 +1,345 @@
+/* General Resets */
+html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* Prevents horizontal scroll */
+}
+
+body {
+    background: #f4f4f4; /* Light gray background */
+    font-family: 'Arial', sans-serif; /* Consistent font */
+}
+/*  header styling  */
+.navbar {
+    background: black;
+    border-bottom: 2px solid #0223f5;
+}
+
+.navbar-brand {
+    color: #ffffff; /* White color */
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+.nav-link {
+    color: #ffffff; /* White color */
+    transition: color 0.5s ease;
+}
+.nav-link:hover {
+    background-image: linear-gradient(149deg, #f2295b 24%, #5556FB 100%);
+    -webkit-background-clip: text;
+    color: transparent; /* Fallback for browsers that do not support text-fill-color */
+    -webkit-text-fill-color: transparent;
+}
+
+
+/* Header container with gradient background */
+
+.header-container {
+    background: linear-gradient(to right, rgba(255, 0, 153, 0.75), rgb(0, 0, 0) 10%, rgb(0, 0, 0) 90%, rgba(0, 0, 255, 0.75));
+    color: #ffffff;
+    padding: 40px 0;
+    margin: 0;
+    width: 100vw;
+    box-sizing: border-box;
+    position: relative; /* To ensure it stays in the flow */
+    left: 50%;
+    right: 50%;
+    transform: translateX(-50%); /* Centers the div if inside a container */
+    height: 350px;
+}
+
+
+/* Title and subtitle styling */
+.header-title {
+    font-size: 6vw; /* Adjust the scaling factor based on your design */
+    font-weight: bold;
+    background-image: linear-gradient(149deg, #f2295b 24%, #5556FB 100%);
+    -webkit-background-clip: text;
+    color: transparent; /* Fallback for browsers that do not support text-fill-color */
+    -webkit-text-fill-color: transparent;
+    font-weight: 500;
+    margin: 50px 15px 0 15px; /* Center the title if necessary */
+    text-align: center;
+}
+
+
+.header-subtitle {
+    font-size: 1.2em;
+    margin: 0 50px 30px 50px;
+}
+
+/* Set a minimum font size to prevent it from getting too small on narrow viewports */
+@media (max-width: 768px) {
+    .header-title {
+        font-size: 40px; /* or any other minimum size you prefer */
+    }
+    .header-subtitle {
+        font-size: 1em;
+        margin: 10px 50px 15px 50px;
+    }
+}
+
+/* Set a maximum font size to prevent it from getting too large on wide viewports */
+@media (min-width: 1200px) {
+    .header-title {
+        font-size: 72px; /* or any other maximum size you prefer */
+    }
+}
+
+.search-bar {
+    padding: 20px;
+    max-width: 600px; /* Maximum width of search bar */
+    margin: auto; /* Centering the search bar */
+    position: relative;
+    z-index: 2;
+}
+
+.input-group {
+    display: flex;
+    justify-content: space-between;
+    border: 2px solid #5e5ce6; /* Futuristic blue border */
+    border-radius: 25px; /* Rounded borders */
+    overflow: hidden; /* Ensures inner elements don't break the rounded border */
+}
+
+.form-control {
+    flex-grow: 1;
+    padding: 10px 20px;
+    background-color: #000;
+    border: 0;
+    color: #fff; /* White text color for contrast */
+    font-size: 16px; /* Increased font size for readability */
+}
+
+.form-control::placeholder {
+    color: #ccc; /* Lighter shade for placeholder */
+}
+
+.input-group-append {
+    display: flex;
+}
+.btn_search {
+    background-color: #5e5ce6; /* Matching the border color */
+    color: #fff;
+    border: 0;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: background-color 0.3s ease; /* Smooth transition for hover effect */
+}
+.btn_search:hover {
+    background-color: #FF0099BF; /* Slightly brighter on hover */
+}
+
+
+
+/***$$$$$$$**********************************/
+/* Trending and Top-Rated AI Tools Section */
+/* Section Titles Styling */
+section h2 {
+    color: black;
+    margin-bottom: 30px; /* Space below the title */
+    font-size: 2.5rem; /* Larger font size */
+    font-weight: bold;
+    margin-top: 40px; /* Additional space above the title for separation */
+}
+
+
+section h2 {
+    animation: glow 1.5s ease-in-out infinite alternate;
+}
+
+.row {
+    display: flex; /* Enables flex properties for alignment */
+    flex-wrap: wrap; /* Allows cards to wrap onto the next line */
+    gap: 20px;
+    margin: 0 -15px; /* Adjust margin to handle padding of columns */
+}
+
+.col-md-4 {
+    padding: 20px; /* Padding to create spacing around cards */
+    flex: 1; /* Allow flex grow and shrink */
+    min-width: 350px; /* Minimum size of the cards */
+    max-width: 350px; /* Maximum size of the cards */
+    width: 350px;
+}
+
+/* Card styles */
+.card {
+    height: 385px;
+    width: 340px;
+    display: flex;
+    flex-direction: column; /* Stack the card content vertically */
+    justify-content: space-between; /* Distribute space between image and card body */
+    background: #ffffff; /* White background for cards */
+    border-radius: 10px; /* Rounded corners for aesthetic */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3); /* Subtle shadow for depth */
+}
+
+.card:hover {
+    box-shadow: 10px 10px 15px rgba(0,0,0,0.9); /* Increase shadow on hover for a "raised" effect */
+}
+
+.card-img-top {
+    width: 100%; /* Ensure it spans the full width of the card */
+    height: 200px; /* Maintain aspect ratio */
+    object-fit: cover; /* Cover the area without stretching */
+}
+
+.card-body {
+    padding: 15px;
+    flex: 1; /* Allows body to grow to fill space */
+}
+
+/* Title and text styles within card */
+.card-title {
+    font-size: 1.25rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem; /* Reduced space below title */
+}
+
+.card-text {
+    flex-grow: 1; /* Allows the text area to expand to fill space */
+    overflow: hidden; /* Hide overflowing content */
+}
+
+/* Button container at the bottom of the card */
+.card-body > .d-flex {
+    position: absolute; /* Position absolute to stick to the bottom */
+    bottom: 5px; /* Stick to bottom */
+    left: 5px; /* Align to the left */
+    width: 95%; /* Span the entire width of the card */
+}
+
+.btn {
+    background-color: #5e5ce6; /* Matching the border color */
+    color: #fff;
+    border: 0;
+    padding: 10px 20px;
+    cursor: pointer;
+    flex: 1; /* Buttons take up equal width */
+    transition: background-color 0.2s ease-in-out;}
+
+.btn:hover {
+    background-color: #FF0099BF; /* Slightly brighter on hover */
+    color: #ffffff; /* White text on hover */
+
+}
+
+/* First button in the group */
+.btn:first-child {
+    margin-right: 5px; /* Space between buttons */
+}
+
+/* Last button in the group */
+.btn:last-child {
+    margin-left: 5px; /* Space between buttons */
+}
+
+/* Ensure images do not shrink or grow */
+.card img {
+    flex-shrink: 0;
+}
+
+/* Icons from FontAwesome */
+.fas, .far {
+    color: #c82333;
+    margin-left: 5px; /* Spacing to the left of icons */
+}
+
+.far.fa-heart {
+    color: white; /* Heart color */
+    transition: color 0.2s ease-in-out; /* Transition for heart color change */
+}
+
+.fas.fa-heart:hover, .far.fa-heart:hover {
+    color: #c82333; /* Darken heart color on hover */
+}
+
+.fas.fa-globe { /* Globe icon */
+    color: #17a2b8; /* Globe icon color */
+    transition: color 0.2s ease-in-out; /* Transition for globe icon color change */
+}
+
+.fas.fa-globe:hover {
+    color: #138496; /* Darken globe icon color on hover */
+}
+
+
+
+.pagination-container {
+    display: grid;
+    place-items: center;
+}
+
+.pagination {
+    display: inline-block; /* Centers the pagination */
+    padding-left: 0;
+    margin: 20px 0;
+    border-radius: 4px;
+    justify-content: center;
+}
+
+.pagination > li {
+    display: inline; /* Place all pagination items in one line */
+}
+
+.pagination > li > a,
+.pagination > li > span {
+    position: relative;
+    float: left;
+    padding: 6px 12px;
+    margin-left: -1px;
+    line-height: 1.42857143;
+    color: #5e5ce6; /* Bootstrap primary color */
+    text-decoration: none;
+    background-color: #fff;
+    border: 1px solid #ddd; /* Light grey border */
+}
+
+.pagination > li:first-child > a,
+.pagination > li:first-child > span {
+    margin-left: 0;
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+}
+
+.pagination > li:last-child > a,
+.pagination > li:last-child > span {
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+}
+
+.pagination > li > a:hover,
+.pagination > li > span:hover,
+.pagination > li > a:focus,
+.pagination > li > span:focus {
+    color: #0056b3; /* Darker blue on hover/focus */
+    background-color: rgba(94, 92, 230, 0.42); /* Light grey background on hover/focus */
+    border-color: #ddd;
+}
+
+.pagination > .active > a,
+.pagination > .active > span,
+.pagination > .active > a:hover,
+.pagination > .active > span:hover,
+.pagination > .active > a:focus,
+.pagination > .active > span:focus {
+    z-index: 3;
+    color: #fff;
+    cursor: default;
+    background-color: #5e5ce6; /* Bootstrap primary color */
+    border-color: #5e5ce6;
+}
+
+.pagination > .disabled > span,
+.pagination > .disabled > span:hover,
+.pagination > .disabled > span:focus,
+.pagination > .disabled > a,
+.pagination > .disabled > a:hover,
+.pagination > .disabled > a:focus {
+    color: #777; /* Light grey text for disabled */
+    cursor: not-allowed;
+    background-color: #fff;
+    border-color: #ddd;
+}

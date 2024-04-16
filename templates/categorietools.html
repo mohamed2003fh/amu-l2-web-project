@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ category_name }} Tools - AIFinder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style_categorietools.css') }}">
+</head>
+<body>
+{% include 'header.html' %}
+<main class="container mt-4 aifinder-home">
+    <!-- Category Tools Section -->
+    <section class="mb-4">
+        <h2 class="text-center category-title">{{ category_name }} Tools</h2>
+        <p class="text-center category-subtitle">Explore the best tools in the {{ category_name }} category.</p>
+        <div class="row">
+            {% for tool in tools %}
+            <div class="col-md-4">
+                <div class="card shadow-sm">
+                    <img src="{{  tool.image_url  }}" class="card-img-top" alt="{{ tool.name }}" onerror="this.onerror=null; this.src='{{ url_for('static', filename='default.webp') }}';">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ tool.name }}</h5>
+                        <p class="card-text">{{ tool.description | truncate(100) }}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a href="{{ url_for('tool_detail', tool_id=tool.id) }}" class="btn btn-secondary">Learn More</a>
+                            <a href="{{ tool.website }}" target="_blank" class="btn btn-outline-secondary">
+                                <i class="fas fa-globe"></i>
+                            </a>
+                            <button class="btn btn-outline-secondary toggle-favorite" data-tool-id="{{ tool.id }}" data-favorite="{{ 'true' if tool.is_favorite else 'false' }}">
+                                <i class="favorite-icon {{ 'fas fa-heart' if tool.is_favorite else 'far fa-heart' }}"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <p class="text-center">No tools found in this category.</p>
+            {% endfor %}
+        </div>
+    </section>
+</main>
+<script src="{{ url_for('static', filename='javascript/jshandling.js') }}"></script>
+{% include 'footer.html' %}
+</body>
+</html>

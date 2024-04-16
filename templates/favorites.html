@@ -1,13 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Favorites</title>
+    <link rel="icon" type="image/png" href="static/img.png">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style_favorites.css') }}">
+</head>
+<body>
 {% include 'header.html' %}
-<main>
-    <h1>Your Favorites</h1>
-    <ul>
-        {% for tool in favorites %}
-        <li>
-            <a href="{{ url_for('tool_detail', tool_id=tool.id) }}">{{ tool.name }}</a>
-            - <button onclick="location.href='{{ url_for('remove_from_favorites', tool_id=tool.id) }}'">Remove</button>
-        </li>
-        {% endfor %}
-    </ul>
-</main>
+<div class="wrapper">
+    <main class="favorites-container">
+        <h1 class="favorites-title">Your Favorites</h1>
+        <ul class="favorites-list">
+            {% for favorite, tool in favorites %}
+            <li class="favorite-item">
+                <a href="{{ url_for('tool_detail', tool_id=tool.id) }}" class="favorite-link">{{ tool.name }}</a>
+                - <button class="remove-favorite" data-url="{{ url_for('remove_from_favorites', tool_id=tool.id) }}">Remove</button>
+            </li>
+            {% else %}
+            <li>No favorites added yet.</li>
+            {% endfor %}
+        </ul>
+    </main>
+</div>
 {% include 'footer.html' %}
+<script src="static/javascript/favoritesjs.js"></script>
+</body>
+</html>
+
+

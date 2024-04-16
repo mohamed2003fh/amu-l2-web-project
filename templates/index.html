@@ -1,32 +1,96 @@
 {% include 'header.html' %}
-<main>
-  <h1>Welcome to AIFinder</h1>
-  <p>Find the perfect AI tool for your needs.</p>
+<main class="container mt-4 aifinder-home">
+  <div class="header-container">
+    <header class="text-center">
+      <h1 class="header-title">Welcome to AIFinder</h1>
+      <p class="header-subtitle">Find the perfect AI tool for your needs.</p>
+    </header>
 
-  <!-- Search Bar -->
-  <form action="{{ url_for('search_tools') }}" method="get">
-    <input type="text" name="query" placeholder="Search AI tools...">
-    <button type="submit">Search</button>
-  </form>
+    <!-- Search Bar -->
+    <div class="search-bar">
+      <form action="{{ url_for('search_tools') }}" method="get" class="input-group">
+        <input type="text" name="query" class="form-control" placeholder="Search AI tools..." aria-label="Search AI tools">
+        <div class="input-group-append">
+          <button class="btn_search btn-outline-light" type="submit">Search</button>
+        </div>
+      </form>
+    </div>
 
-  <!-- Trending AI Tools -->
-  <section>
+  </div>
+
+  <!-- Trending AI Tools Section -->
+  <section class="mb-4">
     <h2>Trending AI Tools</h2>
-    <ul>
+    <div class="row">
       {% for tool in trending %}
-      <li><a href="{{ url_for('tool_detail', tool_id=tool.id) }}">{{ tool.name }}</a></li>
-      {% endfor %}
-    </ul>
-  </section>
+      <div class="col-md-4">
+        <div class="card shadow-sm ">
+          <img src="{{ tool.image_url }}" class="card-img-top" alt="{{ tool.name }}" onerror="this.onerror=null; this.src='static/default.webp';">
+          <div class="card-body">
+            <h5 class="card-title">{{ tool.name }}</h5>
+            <p class="card-text">{{ tool.description | truncate(110)  }}</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <a href="{{ url_for('tool_detail', tool_id=tool.id) }}" class="btn btn-secondary">Learn More</a>
+              <a href="{{ tool.website }}" target="_blank" class="btn btn-outline-secondary">
+                <i class="fas fa-globe"></i> <!-- Icon for website, FontAwesome needed -->
+              </a>
+              <button class="btn btn-outline-secondary toggle-favorite" data-tool-id="{{ tool.id }}" data-favorite="{{ 'true' if tool.is_favorite else 'false' }}">
+                <i class="favorite-icon {{ 'fas fa-heart' if tool.is_favorite else 'far fa-heart' }}"></i>
+              </button>
 
-  <!-- Top-Rated AI Tools -->
-  <section>
-    <h2>Top-Rated AI Tools</h2>
-    <ul>
-      {% for tool in top_rated %}
-      <li><a href="{{ url_for('tool_detail', tool_id=tool.id) }}">{{ tool.name }}</a></li>
+            </div>
+          </div>
+        </div>
+      </div>
       {% endfor %}
-    </ul>
+    </div>
+
+    <div class="pagination-container">
+      {% if trending %}
+      <ul class="pagination justify-content-center">
+        <!-- Previous Page Link -->
+        {% if page > 1 %}
+        <li><a href="{{ url_for('index', page=page-1) }}">&laquo; Previous</a></li>
+        {% else %}
+        <li class="disabled"><span>&laquo; Previous</span></li>
+        {% endif %}
+
+        <!-- Display the first page and ellipsis if needed -->
+        {% if page > 3 %}
+        <li><a href="{{ url_for('index', page=1) }}">1</a></li>
+        {% if page > 4 %}
+        <li class="disabled"><span>...</span></li>
+        {% endif %}
+        {% endif %}
+
+        <!-- Display window of pages around the current page -->
+        {% for num in range(page-2, page+3) %}
+        {% if num > 1 and num < total_pages %}
+        {% if num == page %}
+        <li class="active"><span>{{ num }}</span></li>
+        {% else %}
+        <li><a href="{{ url_for('index', page=num) }}">{{ num }}</a></li>
+        {% endif %}
+        {% endif %}
+        {% endfor %}
+
+        <!-- Display the last page and ellipsis if needed -->
+        {% if page < total_pages-2 %}
+        {% if page < total_pages-3 %}
+        <li class="disabled"><span>...</span></li>
+        {% endif %}
+        <li><a href="{{ url_for('index', page=total_pages) }}">{{ total_pages }}</a></li>
+        {% endif %}
+
+        <!-- Next Page Link -->
+        {% if page < total_pages %}
+        <li><a href="{{ url_for('index', page=page+1) }}">Next &raquo;</a></li>
+        {% else %}
+        <li class="disabled"><span>Next &raquo;</span></li>
+        {% endif %}
+      </ul>
+      {% endif %}
+    </div>
   </section>
 </main>
 {% include 'footer.html' %}

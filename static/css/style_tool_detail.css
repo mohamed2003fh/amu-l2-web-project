@@ -1,0 +1,221 @@
+/* Base layout styles */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+}
+
+.container {
+    max-width: 960px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-right: -15px;
+    margin-left: -15px;
+}
+
+.col-md-8 {
+    flex: 0 0 66.66667%;
+    max-width: 66.66667%;
+    padding-right: 15px;
+    padding-left: 15px;
+    margin: 0 auto; /* Centering the column */
+}
+
+/* Header */
+h1 {
+    font-size: 2.5rem;
+    color: #000000;
+    margin-top: 20px;
+    padding-top: 70px;
+
+}
+
+/* Image and details */
+.descimg {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    max-height: 500px;
+}
+
+/* Text content */
+p {
+    color: #666;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.rating-review {
+    display: flex;
+    justify-content: space-between;
+}
+/* Review section */
+.review {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+strong{
+    color: #000000;
+    text-decoration:  underline #0223f5;
+}
+
+.review strong {
+    color: #000000;
+    font-size: 1.2rem;
+}
+
+.review span.badge {
+    background-color: #000000;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+/* Review form */
+.add-review h3 {
+    margin-top: 40px;
+    color: #333;
+    font-size: 1.75rem;
+}
+.form-control {
+    display: block;
+    width: 100%;
+    padding: 0.375rem 0.75rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #495057;
+    background-color: #fff; /* Ensures the background is white */
+    border: 1px solid #ced4da;
+    border-radius: 0.25rem;
+    transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+}
+
+/* Specifically for the text area when it is not focused */
+textarea.form-control {
+    background-color: #fff; /* White background */
+    color: #495057; /* Text color */
+}
+
+/* Style for when the text area is focused to indicate it's active */
+textarea.form-control:focus {
+    background-color: #fff;
+    border-color: #80bdff;
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem rgba(0,123,255,.25);
+}
+
+
+.btn-primary {
+    background-color: #007bff;
+    border: none;
+    padding: 10px 20px;
+    color: #fff;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 30px;
+    background-color: #333;
+    color: #ddd;
+}
+
+/* Star Rating Styles */
+.star-rating {
+    display: inline-block;
+    color: #c5c5c5; /* Default color for all stars (empty stars) */
+    font-size: 1.25rem;
+    line-height: 1.2;
+}
+
+.star-rating .filled {
+    color: #ffc107; /* Gold color for filled stars */
+}
+
+.rating-stars .star {
+    font-size: 1.5rem;
+    color: #ccc;
+    cursor: pointer;
+    transition: color 0.2s ease-in-out;
+}
+
+.rating-stars .star:hover,
+.rating-stars .star:hover ~ .star {
+    color: #ffdd00; /* Golden color on hover */
+}
+
+.rating-stars .star.rated {
+    color: #ffdd00; /* Golden color for rated stars */
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 10px;
+    }
+
+    .row {
+        margin-right: -10px;
+        margin-left: -10px;
+    }
+
+    .col-md-8 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .add-review h3,
+    .review strong {
+        font-size: 1.5rem;
+    }
+
+    .star-rating {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .row {
+        flex-direction: column;
+    }
+
+    .review {
+        margin-top: 10px;
+    }
+
+    .add-review h3 {
+        margin-top: 20px;
+    }
+}
+

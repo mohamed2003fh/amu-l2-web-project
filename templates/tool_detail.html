@@ -1,15 +1,105 @@
-{% include 'header.html' %}
-<main>
-  <h1>{{ tool.name }}</h1>
-  <img src="{{ tool.image_url }}" alt="{{ tool.name }}" style="max-width: 100%;">
-  <p>{{ tool.description }}</p>
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="AIFinder">
+  <title>{{ tool.name }} Tools - AIFinder</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style_tool_detail.css') }}">
+</head>
 
-  <h2>Reviews</h2>
-  {% for review in reviews %}
-  <div class="review">
-    <strong>{{ review.user.username }}</strong>: Rated {{ review.rating }}
-    <p>{{ review.comment }}</p>
+{% include 'header.html' %}
+<main class="container mt-4">
+  <div class="row">
+    <div class="col-md-8 offset-md-2">
+      <h1>{{ tool.name }}</h1>
+      <img src="{{ tool.image_url }}" class="descimg" alt="{{ tool.name }}" onerror="this.style.display='none';">
+      <div class="rating-review">
+        <p><strong>Website:</strong> <a href="{{ tool.website }}" target="_blank"><i class="fas fa-link"></i></a></p>
+        <p><strong>Rating:</strong>
+          {% if tool.average_rating %}
+          {{ tool.average_rating | round(2) }} <i class="fas fa-star" style="color: gold;"></i>
+          {% else %}
+          Not rated yet
+          {% endif %}
+        </p>
+      </div>
+      <p>{{ tool.description | safe }}</p>
+      <section>
+        <h2>Reviews</h2>
+        {% if reviews %}
+        {% for review in reviews %}
+        <div class="review my-3 p-3 border rounded">
+          <strong>{{ review.user.username }}</strong>
+          <div class="star-rating">
+            {% for _ in range(review.rating) %}
+            <span class="filled">&#9733;</span> <!-- Filled star -->
+            {% endfor %}
+            {% for _ in range(5 - review.rating) %}
+            <span>&#9733;</span> <!-- Empty star -->
+            {% endfor %}
+          </div>
+          <p>{{ review.comment }}</p>
+        </div>
+
+        {% endfor %}
+        {% else %}
+        <p>No reviews yet.</p>
+        {% endif %}
+      </section>
+
+      {% if 'user_id' in session %}
+      <div class="add-review mt-4">
+        <h3>Add a Review</h3>
+        <form action="{{ url_for('add_review_route', tool_id=tool.id) }}" method="post">
+          <div class="mb-3 rating-stars">
+            <label for="rating" class="form-label">Rating:</label>
+            <div id="rating-stars">
+              <span class="star" data-value="1">&#9733;</span>
+              <span class="star" data-value="2">&#9733;</span>
+              <span class="star" data-value="3">&#9733;</span>
+              <span class="star" data-value="4">&#9733;</span>
+              <span class="star" data-value="5">&#9733;</span>
+            </div>
+            <input type="hidden" name="rating" id="rating" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="comment" class="form-label">Comment:</label>
+            <textarea name="comment" id="comment" rows="4" class="form-control" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Submit Review</button>
+        </form>
+      </div>
+      {% else %}
+      <p><a href="{{ url_for('login') }}">Log in</a> to add a review.</p>
+      {% endif %}
+    </div>
   </div>
-  {% endfor %}
 </main>
+
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const stars = document.querySelectorAll('#rating-stars .star');
+    const ratingInput = document.getElementById('rating');
+
+    stars.forEach(star => {
+      star.addEventListener('click', function() {
+        const rating = this.getAttribute('data-value');
+        ratingInput.value = rating; // Set the rating value in the hidden input
+
+        stars.forEach(star => {
+          star.classList.remove('rated');
+        });
+        this.classList.add('rated');
+        let previousSibling = this.previousElementSibling;
+        while(previousSibling) {
+          previousSibling.classList.add('rated');
+          previousSibling = previousSibling.previousElementSibling;
+        }
+      });
+    });
+  });
+
+</script>
 {% include 'footer.html' %}

@@ -1,10 +1,23 @@
 {% include 'header.html' %}
-<main>
-  <h1>Categories</h1>
-  <ul>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Categories - AIFinder</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style_categories.css') }}">
+</head>
+<body>
+<main class="categories-container">
+  <h1>All Categories</h1>
+  <p class="subtitle">Browse all categories at one place.</p>
+  <div class="category-list">
     {% for category in categories %}
-    <li><a href="{{ url_for('category_tools', category_id=category.id) }}">{{ category.name }}</a></li>
+    <a href="{{ url_for('category_tools', category_id=category.id) }}" class="category-item">
+      {{ category.name }} ({{ category.tool_count }})
+    </a>
     {% endfor %}
-  </ul>
-</main>
-{% include 'footer.html' %}
+  </div>
+</main>{% include 'footer.html' %}
+</body>
+</html>
+
