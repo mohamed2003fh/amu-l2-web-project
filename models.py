@@ -28,7 +28,7 @@ class AI_Tool(Base):
     website = Column(String(255))
     average_rating = Column(Float)
 
-# Relationships
+    # Relationships
     reviews = relationship('Review', back_populates='ai_tool')
     category = relationship('Category', back_populates='ai_tools')
     favorites = relationship('Favorite', back_populates='ai_tool')

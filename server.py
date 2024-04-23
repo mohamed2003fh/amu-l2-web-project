@@ -8,6 +8,11 @@ from models import AI_Tool, session as db_session, Favorite
 
 app = Flask(__name__)
 app.secret_key = b'change-me-in-production'
+#app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///test.db'
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///aifinder.db'
+
+#sqlite:///aifinder.db
+
 
 # -----------------------------------Login Required Decorator-------------------------
 def login_required(f):
@@ -220,4 +225,4 @@ app.add_template_filter(clean_html)
 app.add_template_filter(truncate)
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(host='0.0.0.0', port=8000, debug=True)
