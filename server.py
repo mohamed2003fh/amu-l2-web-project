@@ -1,4 +1,6 @@
 from flask import Flask, session, Response, request, redirect, url_for, render_template, flash, jsonify
+from flask_migrate import Migrate
+from flask_sqlalchemy import SQLAlchemy
 from werkzeug.security import check_password_hash
 import re
 import data_model as model
@@ -11,8 +13,8 @@ app.secret_key = b'change-me-in-production'
 #app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///test.db'
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///aifinder.db'
 
-#sqlite:///aifinder.db
-
+db = SQLAlchemy(app)
+migrate = Migrate(app, db)
 
 # -----------------------------------Login Required Decorator-------------------------
 def login_required(f):
