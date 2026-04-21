@@ -1,3 +1,5 @@
+import os
+
 from flask import jsonify
 from sqlalchemy import create_engine, func
 from sqlalchemy.exc import SQLAlchemyError
@@ -6,7 +8,7 @@ from models import Base, User, AI_Tool, Category, Review, Favorite
 from werkzeug.security import generate_password_hash, check_password_hash
 
 # Database setup
-DATABASE_URL = 'sqlite:///aifinder.db'
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///aifinder.db")
 engine = create_engine(DATABASE_URL, echo=True)
 Session = sessionmaker(bind=engine)
 Base.metadata.create_all(engine)
@@ -165,5 +167,4 @@ def get_favorites(user_id):
     favorites = session.query(Favorite, AI_Tool).join(AI_Tool, Favorite.ai_tool_id == AI_Tool.id).filter(Favorite.user_id == user_id).all()
     session.close()
     return favorites
-
 

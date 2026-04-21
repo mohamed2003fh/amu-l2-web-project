@@ -1,3 +1,5 @@
+import os
+
 from flask_login import UserMixin
 from sqlalchemy import create_engine, Column, Integer, String, ForeignKey, Text, UniqueConstraint
 from sqlalchemy.ext.declarative import declarative_base
@@ -69,11 +71,11 @@ class Favorite(Base):
 
 
 # Database connection
-engine = create_engine('sqlite:///aifinder.db')
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///aifinder.db")
+engine = create_engine(DATABASE_URL)
 Base.metadata.create_all(engine)
 
 # Create a session
 Session = sessionmaker(bind=engine)
 session = Session()
-
 

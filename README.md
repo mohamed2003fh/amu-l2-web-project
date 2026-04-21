@@ -1,45 +1,59 @@
 # AIFinder
 
-AIFinder est une plateforme innovante conçue pour simplifier le processus de recherche, de comparaison et de sélection d'outils d'intelligence artificielle (IA). Notre mission est d'aider les utilisateurs à trouver les outils d'IA les plus adaptés à leurs besoins spécifiques.
+AIFinder is a Flask-based coursework project for discovering, browsing, and reviewing AI tools. The application exposes catalog pages, categories, search, favorites, user accounts, and review flows on top of a relational database.
 
-## Fonctionnalités
+## What the project includes
 
-- **Recherche d'outils d'IA:** Explorez une vaste base de données d'outils d'IA avec une fonction de recherche puissante.
-- **Comparaisons:** Comparez les outils d'IA pour trouver celui qui correspond le mieux à vos besoins.
-- **Avis et notes:** Consultez les avis et les notes des autres utilisateurs pour vous aider à faire votre choix.
-- **Gestion des favoris:** Marquez vos outils préférés comme favoris pour un accès facile.
+- Tool catalog with categories and detail pages
+- Search by tool name or description
+- User signup and login
+- Favorites management
+- Review and rating workflow
+- Database seed / ingestion script for external AI-tool data
 
-## Technologies Utilisées
+## Stack
 
-- Backend: Python avec Flask/Django
-- Frontend: HTML, CSS, JavaScript avec React/Vue.js
-- Base de données: PostgreSQL/MySQL
-- Autres: Docker, Git, CI/CD
+- Python 3
+- Flask
+- SQLAlchemy
+- Flask-Migrate
+- Jinja templates
 
-## Installation
+## Project structure
 
-1. Clonez le dépôt:
-   git clone https://github.com/votreUsername/AIFinder.git
+```text
+amu-l2-web-project/
+├── server.py
+├── models.py
+├── data_model.py
+├── apidbfilling.py
+├── migrations/
+├── templates/
+└── static/
+```
 
-2. Installez les dépendances:
-   pip install -r requirements.txt
+## Local setup
 
-3. Configurez votre base de données dans `settings.py` ou `.env`.
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+flask --app server db upgrade
+python server.py
+```
 
-4. Exécutez les migrations:
-   flask db upgrade
-   ou
-   python manage.py migrate
+By default the project uses a local SQLite database. To point the app at another database, configure:
 
-5. Lancez le serveur:
-   flask run
-   ou
-   python manage.py runserver
+```env
+SECRET_KEY=change-me-in-production
+DATABASE_URL=sqlite:///aifinder.db
+```
 
-shell
-Copy code
+## Security note
 
+This repository no longer ships with committed local databases, virtual environments, IDE metadata, or hardcoded deployment credentials. Use local environment variables for any non-development configuration.
 
-## Licence
+## Status
 
-Distribué sous la licence MIT. Voir `LICENSE` pour plus d'informations.
+This is an academic project kept online as a portfolio artifact and reference implementation.

@@ -1,10 +1,12 @@
+import os
+
 import requests
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy import create_engine
 from models import AI_Tool, Base, Category
 
 # Database setup
-DATABASE_URL = 'sqlite:///aifinder.db'
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///aifinder.db")
 engine = create_engine(DATABASE_URL)
 Base.metadata.bind = engine
 

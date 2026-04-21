@@ -1,3 +1,5 @@
+import os
+
 from flask import Flask, session, Response, request, redirect, url_for, render_template, flash, jsonify
 from flask_migrate import Migrate
 from flask_sqlalchemy import SQLAlchemy
@@ -9,9 +11,8 @@ from models import AI_Tool, session as db_session, Favorite
 
 
 app = Flask(__name__)
-app.secret_key = b'change-me-in-production'
-#app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///test.db'
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///aifinder.db'
+app.secret_key = os.getenv("SECRET_KEY", "change-me-in-production")
+app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL", "sqlite:///aifinder.db")
 
 db = SQLAlchemy(app)
 migrate = Migrate(app, db)
